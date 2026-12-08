@@ -15,6 +15,8 @@ def route_sante():
 def route_celsius_fahrenheit(celsius: float):
     try:
         return {"celsius": celsius, "resultat": celsius_fahrenheit(celsius)}
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
 
 @app.get("/factorielle/{n}")
 def route_factorielle(n: int):
