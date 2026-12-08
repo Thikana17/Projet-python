@@ -1,8 +1,7 @@
 from fastapi import FastAPI, HTTPException
 
 from app.conversion import euros_devise
-from app.outils.math import pgcd
-from app.outils.math import factorielle
+from app.outils.math import est_premier, factorielle, pgcd
 from app.outils.validation import code_postal, email_valide, mdp_robuste
 
 app = FastAPI(title="Mini API")
@@ -12,6 +11,12 @@ app = FastAPI(title="Mini API")
 def route_sante():
     return {"statut": "API active"}
 
+@app.get("/est_premier/{n}")
+def route_est_premier(n: int):
+    try:
+        return {"n": n, "resultat": est_premier(n)}
+    except ValueError as e:
+        raise HTTPException(400, detail=str(e))
 @app.get("/euros_devise/{euros}")
 def route_euros_devise(euros: float):
     try:
