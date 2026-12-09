@@ -18,7 +18,7 @@ def test_erreur_texte():
     assert str(erreur) == "Erreur liée au traitement du texte."
 
 
-    def test_erreur_conversion():
+def test_erreur_conversion():
     erreur = ErreurConversion("Valeur impossible à convertir.")
     assert isinstance(erreur, APIErreurBase)
     assert isinstance(erreur, ValueError)
