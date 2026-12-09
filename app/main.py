@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException
 
-from app.conversion import euros_devise
+from app.conversion import euros_devise, km_miles
 from app.outils.math import est_premier, factorielle, pgcd
 from app.outils.texte import compter_voyelles
 from app.outils.validation import code_postal, email_valide, mdp_robuste
@@ -12,6 +12,15 @@ app = FastAPI(title="Mini API")
 def route_sante():
     return {"statut": "API active"}
 
+@app.get("/km_miles/{km}")
+def route_km_miles(km: float):
+    try:
+        return {"km": km, "resultat": km_miles(km)}
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e)) 
+
+
+    
 
 @app.get("/voyelles")
 def route_compter_voyelles(texte: str):
