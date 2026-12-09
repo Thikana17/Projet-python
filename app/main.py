@@ -1,9 +1,6 @@
 from fastapi import FastAPI, HTTPException
 
-from app.conversion import km_miles
-from app.outils.math import pgcd
-from app.outils.math import factorielle
-from app.conversion import euros_devise
+from app.conversion import euros_devise, km_miles
 from app.outils.math import est_premier, factorielle, pgcd
 from app.outils.validation import code_postal, email_valide, mdp_robuste
 

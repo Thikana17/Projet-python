@@ -16,6 +16,7 @@ def test_km_miles_limite():
 
 def test_km_miles_erreur():
     reponse = client.get("/km_miles/-5")
+    assert reponse.status_code == 400
 def test_euros_devise_normal():
     reponse = client.get("/euros_devise/10")
     assert reponse.status_code == 200
