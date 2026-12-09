@@ -1,4 +1,4 @@
-class APIErreurBase(Exception):
+class APIErreurBase(ValueError):
     """Classe de base pour les erreurs de l'API."""
 
 class NombreNegatifError(APIErreurBase):
