@@ -19,7 +19,9 @@ def test_est_palindrome_limite():
 
 def test_est_palindrome_erreur():
     with pytest.raises(ValueError):
-        est_palindrome("1234")
+        est_palindrome("")
+    with pytest.raises(ValueError):
+        est_palindrome("   ")
 
 
 def test_route_palindrome_ok():
@@ -28,7 +30,7 @@ def test_route_palindrome_ok():
 
 
 def test_route_palindrome_erreur_400():
-    reponse = client.get("/palindrome?texte=1234")
+    reponse = client.get("/palindrome?texte=")
     assert reponse.status_code == 400
 
 
@@ -42,3 +44,4 @@ def test_route_voyelles():
     reponse = client.get("/voyelles?texte=python")
     assert reponse.status_code == 200
     assert reponse.json() == {"texte": "python", "nombre_voyelles": 2}
+
