@@ -3,16 +3,11 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
-<<<<<<< HEAD
-from app.outils.texte import compter_voyelles, est_palindrome
-=======
-from app.outils.texte import compter_voyelles, inverser
->>>>>>> 3a7d937d8115439200773bdcce2a64e58f31053c
+from app.outils.texte import compter_voyelles, est_palindrome, inverser
 
 client = TestClient(app)
 
 
-<<<<<<< HEAD
 def test_est_palindrome_normal():
     assert est_palindrome("radar")
     assert est_palindrome("Kayak")
@@ -40,8 +35,6 @@ def test_route_palindrome_erreur_400():
     assert reponse.status_code == 400
 
 
-=======
->>>>>>> 3a7d937d8115439200773bdcce2a64e58f31053c
 def test_compter_voyelles_logique():
     assert compter_voyelles("bonjour") == 3
     assert compter_voyelles("HETIC") == 2
