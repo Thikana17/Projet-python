@@ -1,8 +1,12 @@
 from fastapi import FastAPI, HTTPException
 
-from app.conversion import euros_devise
+from app.conversion import celsius_fahrenheit, euros_devise, km_miles
 from app.outils.math import est_premier, factorielle, pgcd
+<<<<<<< HEAD
 from app.outils.texte import compter_voyelles, est_palindrome
+=======
+from app.outils.texte import compter_voyelles, inverser
+>>>>>>> 3a7d937d8115439200773bdcce2a64e58f31053c
 from app.outils.validation import code_postal, email_valide, mdp_robuste
 
 app = FastAPI(title="Mini API")
@@ -13,14 +17,40 @@ def route_sante():
     return {"statut": "API active"}
 
 
+<<<<<<< HEAD
 @app.get("/palindrome/{mot}")
 def route_palindrome(mot: str):
     try:
         return {"mot": mot, "resultat": est_palindrome(mot)}
+=======
+@app.get("/celsius_fahrenheit/{celsius}")
+def route_celsius_fahrenheit(celsius: float):
+    try:
+        return {"celsius": celsius, "resultat": celsius_fahrenheit(celsius)}
+>>>>>>> 3a7d937d8115439200773bdcce2a64e58f31053c
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
 
+<<<<<<< HEAD
+=======
+@app.get("/km_miles/{km}")
+def route_km_miles(km: float):
+    try:
+        return {"km": km, "resultat": km_miles(km)}
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.get("/euros_devise/{euros}")
+def route_euros_devise(euros: float):
+    try:
+        return {"euros": euros, "resultat": euros_devise(euros)}
+    except ValueError as e:
+        raise HTTPException(400, detail=str(e))
+
+
+>>>>>>> 3a7d937d8115439200773bdcce2a64e58f31053c
 @app.get("/voyelles")
 def route_compter_voyelles(texte: str):
     try:
@@ -29,18 +59,18 @@ def route_compter_voyelles(texte: str):
         raise HTTPException(status_code=400, detail=str(e))
 
 
+@app.get("/inverser")
+def route_inverser(texte: str):
+    try:
+        return {"texte_original": texte, "texte_inverse": inverser(texte)}
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
 @app.get("/est_premier/{n}")
 def route_est_premier(n: int):
     try:
         return {"n": n, "resultat": est_premier(n)}
-    except ValueError as e:
-        raise HTTPException(400, detail=str(e))
-
-
-@app.get("/euros_devise/{euros}")
-def route_euros_devise(euros: float):
-    try:
-        return {"euros": euros, "resultat": euros_devise(euros)}
     except ValueError as e:
         raise HTTPException(400, detail=str(e))
 
