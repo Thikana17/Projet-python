@@ -1,4 +1,4 @@
-ffrom fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException
 
 from app.conversion import celsius_fahrenheit, euros_devise, km_miles
 from app.outils.math import est_premier, factorielle, pgcd
@@ -42,7 +42,7 @@ def route_euros_devise(euros: float):
     try:
         return {"euros": euros, "resultat": euros_devise(euros)}
     except ValueError as e:
-        raise HTTPException(400, detail=str(e))
+        raise HTTPException(status_code=400, detail=str(e))
 
 
 @app.get("/voyelles")
