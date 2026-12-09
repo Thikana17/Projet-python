@@ -1,86 +1,35 @@
-from fastapi import FastAPI, HTTPException
 
-from app.conversion import euros_devise
-from app.outils.math import est_premier, factorielle, pgcd
-from app.outils.texte import compter_voyelles, est_palindrome
-from app.outils.validation import code_postal, email_valide, mdp_robuste
+from fastapi.testclient import TestClient
 
-app = FastAPI(title="Mini API")
+from app.main import app
+from app.outils.texte import compter_voyelles, est_palindrome, inverser
 
-
-@app.get("/sante")
-def route_sante():
-    return {"statut": "API active"}
+client = TestClient(app)
 
 
-@app.get("/palindrome/{mot}")
-def route_palindrome(mot: str):
-    try:
-        return {"mot": mot, "resultat": est_palindrome(mot)}
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+def test_compter_voyelles_logique():
+    assert compter_voyelles("bonjour") == 3
+    assert compter_voyelles("HETIC") == 2
+    assert compter_voyelles("brrr") == 0
 
 
-@app.get("/voyelles")
-def route_compter_voyelles(texte: str):
-    try:
-        return {"texte": texte, "nombre_voyelles": compter_voyelles(texte)}
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+def test_route_voyelles():
+    reponse = client.get("/voyelles?texte=python")
+    assert reponse.status_code == 200
+    assert reponse.json() == {"texte": "python", "nombre_voyelles": 2}
 
 
-@app.get("/est_premier/{n}")
-def route_est_premier(n: int):
-    try:
-        return {"n": n, "resultat": est_premier(n)}
-    except ValueError as e:
-        raise HTTPException(400, detail=str(e))
+def test_inverser_logique():
+    assert inverser("HETIC") == "CITEH"
+    assert inverser("bonjour") == "ruojnob"
 
 
-@app.get("/euros_devise/{euros}")
-def route_euros_devise(euros: float):
-    try:
-        return {"euros": euros, "resultat": euros_devise(euros)}
-    except ValueError as e:
-        raise HTTPException(400, detail=str(e))
+def test_route_inverser():
+    reponse = client.get("/inverser?texte=python")
+    assert reponse.status_code == 200
+    assert reponse.json() == {"texte_original": "python", "texte_inverse": "nohtyp"}
 
 
-@app.get("/pgcd/{a}/{b}")
-def route_pgcd(a: int, b: int):
-    try:
-        return {"a": a, "b": b, "resultat": pgcd(a, b)}
-    except ValueError as e:
-        raise HTTPException(400, detail=str(e))
-
-
-@app.get("/factorielle/{n}")
-def route_factorielle(n: int):
-    try:
-        return {"n": n, "resultat": factorielle(n)}
-    except ValueError as e:
-        raise HTTPException(400, detail=str(e))
-
-
-@app.get("/validation/email/{email}")
-def route_validation_email(email: str):
-    try:
-        return {"email": email, "valide": email_valide(email)}
-    except ValueError as e:
-        raise HTTPException(400, detail=str(e))
-
-
-@app.get("/validation/mdp/{mdp}")
-def route_validation_mdp(mdp: str):
-    try:
-        return {"mdp": mdp, "valide": mdp_robuste(mdp)}
-    except ValueError as e:
-        raise HTTPException(400, detail=str(e))
-
-
-@app.get("/validation/code-postal/{cp}")
-def route_validation_code_postal(cp: str):
-    try:
-        return {"cp": cp, "valide": code_postal(cp)}
-    except ValueError as e:
-        raise HTTPException(400, detail=str(e))
-
+def test_est_palindrome_logique():
+    assert est_palindrome("kayak") is True
+    assert est_palindrome("Bonjour") is False

@@ -3,7 +3,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.outils.texte import compter_voyelles, est_palindrome
+from app.outils.texte import compter_voyelles, est_palindrome, inverser
 
 client = TestClient(app)
 
@@ -45,3 +45,14 @@ def test_route_voyelles():
     reponse = client.get("/voyelles?texte=python")
     assert reponse.status_code == 200
     assert reponse.json() == {"texte": "python", "nombre_voyelles": 2}
+
+
+def test_inverser_logique():
+    assert inverser("HETIC") == "CITEH"
+    assert inverser("bonjour") == "ruojnob"
+
+
+def test_route_inverser():
+    reponse = client.get("/inverser?texte=python")
+    assert reponse.status_code == 200
+    assert reponse.json() == {"texte_original": "python", "texte_inverse": "nohtyp"}
