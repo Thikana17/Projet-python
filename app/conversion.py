@@ -2,6 +2,14 @@ def celsius_fahrenheit(celsius: float) -> float:
     if celsius < -273.15:
         raise ValueError("La température ne peut pas être sous le zéro absolu (-273.15).")
     return (celsius * 9 / 5) + 32
+
+
+def km_miles(km: float) -> float:
+    if km < 0:
+        raise ValueError("La distance en kilomètres ne peut pas être négative.")
+    return km * 0.621371
+
+
 def euros_devise(euros: float) -> float:
     if euros < 0:
         raise ValueError("Le montant en euros ne peut pas être négatif.")
