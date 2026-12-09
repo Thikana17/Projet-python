@@ -44,4 +44,3 @@ def test_route_voyelles():
     reponse = client.get("/voyelles?texte=python")
     assert reponse.status_code == 200
     assert reponse.json() == {"texte": "python", "nombre_voyelles": 2}
-
