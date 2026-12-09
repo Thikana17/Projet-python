@@ -1,8 +1,7 @@
 from fastapi import FastAPI, HTTPException
 
 from app.conversion import euros_devise
-from app.outils.math import pgcd
-from app.outils.math import factorielle
+from app.outils.math import est_premier, factorielle, pgcd
 from app.outils.validation import code_postal, email_valide, mdp_robuste
 
 from app.outils.texte import compter_voyelles, inverser
@@ -27,6 +26,12 @@ def route_inverser(texte: str):
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
+@app.get("/est_premier/{n}")
+def route_est_premier(n: int):
+    try:
+        return {"n": n, "resultat": est_premier(n)}
+    except ValueError as e:
+        raise HTTPException(400, detail=str(e))
 @app.get("/euros_devise/{euros}")
 def route_euros_devise(euros: float):
     try:
