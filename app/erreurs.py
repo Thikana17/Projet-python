@@ -14,3 +14,7 @@ class ErreurValidation(APIErreurBase, ValueError):
 class ErreurTexte(APIErreurBase):
     def __init__(self, message="Erreur liée au traitement du texte."):
         super().__init__(message)
+
+
+class ErreurConversion(APIErreurBase, ValueError):
+    """Erreur levée lorsqu'une valeur ne peut pas être convertie."""
