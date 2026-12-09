@@ -25,12 +25,13 @@ def test_est_palindrome_erreur():
 
 
 def test_route_palindrome_ok():
-    reponse = client.get("/palindrome?texte=radar")
+    reponse = client.get("/palindrome/radar")
     assert reponse.status_code == 200
+    assert reponse.json() == {"mot": "radar", "resultat": True}
 
 
 def test_route_palindrome_erreur_400():
-    reponse = client.get("/palindrome?texte=")
+    reponse = client.get("/palindrome/%20")
     assert reponse.status_code == 400
 
 
