@@ -85,6 +85,50 @@ curl http://localhost:8000/sante
   curl http://localhost:8000/factorielle/5
   # Réponse 200: {"n": 5, "resultat": 120}
   ```
+- **PGCD :**
+  ```bash
+  curl http://localhost:8000/pgcd/48/18
+  # Réponse 200: {"a": 48, "b": 18, "resultat": 6}
+  ```
+- **Test de primalité (`est_premier`) :**
+  ```bash
+  curl http://localhost:8000/est_premier/17
+  # Réponse 200: {"n": 17, "resultat": true}
+  ```
+
+### Module Conversion
+- **Celsius vers Fahrenheit :**
+  ```bash
+  curl http://localhost:8000/celsius_fahrenheit/0
+  # Réponse 200: {"celsius": 0.0, "resultat": 32.0}
+  ```
+- **Kilomètres vers Miles :**
+  ```bash
+  curl http://localhost:8000/km_miles/10
+  # Réponse 200: {"km": 10.0, "resultat": 6.21371}
+  ```
+- **Euros vers devise :**
+  ```bash
+  curl http://localhost:8000/euros_devise/10
+  # Réponse 200: {"euros": 10.0, "resultat": 10.5}
+  ```
+
+### Module Texte
+- **Vérification de palindrome :**
+  ```bash
+  curl http://localhost:8000/palindrome/radar
+  # Réponse 200: {"mot": "radar", "resultat": true}
+  ```
+- **Comptage des voyelles :**
+  ```bash
+  curl "http://localhost:8000/voyelles?texte=python"
+  # Réponse 200: {"texte": "python", "nombre_voyelles": 2}
+  ```
+- **Inversion de texte :**
+  ```bash
+  curl "http://localhost:8000/inverser?texte=python"
+  # Réponse 200: {"texte_original": "python", "texte_inverse": "nohtyp"}
+  ```
 
 ---
 
