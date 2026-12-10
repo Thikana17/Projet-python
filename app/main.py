@@ -44,17 +44,19 @@ def route_palindrome(mot: str):
 @app.get("/celsius_fahrenheit/{celsius}")
 def route_celsius_fahrenheit(celsius: float):
     try:
-        return {"celsius": celsius, "resultat": celsius_fahrenheit(celsius)}
+        return reponse_succes(
+            {"celsius": celsius, "fahrenheit": celsius_fahrenheit(celsius)}
+        )
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        return reponse_erreur(str(e), 400)
 
 
 @app.get("/km_miles/{km}")
 def route_km_miles(km: float):
     try:
-        return {"km": km, "resultat": km_miles(km)}
+        return reponse_succes({"km": km, "miles": km_miles(km)})
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        return reponse_erreur(str(e), 400)
 
 
 @app.get("/kg_livres/{kg}")
@@ -68,9 +70,9 @@ def route_kg_livres(kg: float):
 @app.get("/euros_devise/{euros}")
 def route_euros_devise(euros: float):
     try:
-        return {"euros": euros, "resultat": euros_devise(euros)}
+        return reponse_succes({"euros": euros, "devise": euros_devise(euros)})
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        return reponse_erreur(str(e), 400)
 
 
 @app.get("/voyelles")
