@@ -3,6 +3,8 @@ from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.conversion import celsius_fahrenheit, euros_devise, km_miles
+from app.erreurs import APIErreurBase
+from app.lot import RequeteLot, traiter_lot
 from app.outils.math import est_premier, factorielle, pgcd
 from app.outils.texte import compter_voyelles, est_palindrome, inverser
 from app.outils.validation import (
@@ -132,4 +134,13 @@ def route_validation_telephone(numero: str):
     try:
         return reponse_succes({"numero": numero, "valide": telephone_valide(numero)})
     except ValueError as e:
+        return reponse_erreur(str(e), 400)
+
+
+@app.post("/lot")
+def route_lot(requete: RequeteLot):
+    try:
+        resultats = traiter_lot(requete.operation, requete.valeurs)
+        return reponse_succes(resultats)
+    except APIErreurBase as e:
         return reponse_erreur(str(e), 400)
