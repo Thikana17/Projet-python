@@ -14,7 +14,7 @@ def test_reponse_succes():
     assert reponse_succes({"valeur": 42}) == {
         "resultat": {"valeur": 42},
         "erreur": None,
-        "version": "1.1.0",
+        "version": VERSION_API,
     }
 
 
@@ -24,7 +24,7 @@ def test_reponse_erreur_defaut():
     assert json.loads(reponse.body) == {
         "resultat": None,
         "erreur": "Entrée invalide",
-        "version": "1.1.0",
+        "version": VERSION_API,
     }
 
 
@@ -34,5 +34,5 @@ def test_reponse_erreur_statut_personnalise():
     assert json.loads(reponse.body) == {
         "resultat": None,
         "erreur": "Non trouvé",
-        "version": "1.1.0",
+        "version": VERSION_API,
     }
