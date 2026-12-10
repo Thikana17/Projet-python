@@ -32,3 +32,10 @@ def est_premier(n: int) -> bool:
         i += 1
     return True
 
+def ppcm(a: int, b: int) -> int:
+    """Renvoie le plus petit commun multiple de a et b (a, b >= 0)."""
+    if a < 0 or b < 0:
+        raise NombreNegatifError("a et b doivent être positifs")
+    if a == 0 or b == 0:
+        return 0
+    return a * b // pgcd(a, b)
