@@ -3,6 +3,7 @@ import re
 from app.erreurs import ErreurValidation
 
 EMAIL_REGEX = re.compile(r"^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$")
+TELEPHONE_REGEX = re.compile(r"^(?:0[1-9]\d{8}|\+33[1-9]\d{8})$")
 
 
 def email_valide(email: str) -> bool:
@@ -35,4 +36,14 @@ def code_postal(cp: str) -> bool:
         raise ErreurValidation("Le code postal doit être composé de 5 chiffres")
     if cp == "00000":
         raise ErreurValidation("Le code postal 00000 n'est pas valide")
+    return True
+
+
+def telephone_valide(numero: str) -> bool:
+    """Valide un numéro de téléphone français (0[1-9]XXXXXXXX ou +33[1-9]XXXXXXXX)."""
+    nettoye = re.sub(r"[\s.-]+", "", numero)
+    if not nettoye:
+        raise ErreurValidation("Le numéro de téléphone ne peut pas être vide")
+    if not TELEPHONE_REGEX.match(nettoye):
+        raise ErreurValidation("Numéro de téléphone français invalide")
     return True
