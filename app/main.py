@@ -5,7 +5,12 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from app.conversion import celsius_fahrenheit, euros_devise, km_miles
 from app.outils.math import est_premier, factorielle, pgcd
 from app.outils.texte import compter_voyelles, est_palindrome, inverser
-from app.outils.validation import code_postal, email_valide, mdp_robuste
+from app.outils.validation import (
+    code_postal,
+    email_valide,
+    mdp_robuste,
+    telephone_valide,
+)
 from app.reponse import VERSION_API, reponse_erreur, reponse_succes
 
 app = FastAPI(title="Mini API", version=VERSION_API)
@@ -118,5 +123,13 @@ def route_validation_mdp(mdp: str):
 def route_validation_code_postal(cp: str):
     try:
         return reponse_succes({"cp": cp, "valide": code_postal(cp)})
+    except ValueError as e:
+        return reponse_erreur(str(e), 400)
+
+
+@app.get("/validation/telephone/{numero}")
+def route_validation_telephone(numero: str):
+    try:
+        return reponse_succes({"numero": numero, "valide": telephone_valide(numero)})
     except ValueError as e:
         return reponse_erreur(str(e), 400)
