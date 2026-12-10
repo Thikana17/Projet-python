@@ -114,40 +114,64 @@ def test_code_postal_non_numerique():
 def test_route_email_valide():
     response = client.get("/validation/email/contact@exemple.fr")
     assert response.status_code == 200
-    assert response.json() == {"email": "contact@exemple.fr", "valide": True}
+    assert response.json() == {
+        "resultat": {"email": "contact@exemple.fr", "valide": True},
+        "erreur": None,
+        "version": "1.1.0",
+    }
 
 
 def test_route_email_invalide():
     response = client.get("/validation/email/invalide")
     assert response.status_code == 400
-    assert "detail" in response.json()
+    data = response.json()
+    assert data["resultat"] is None
+    assert isinstance(data["erreur"], str) and len(data["erreur"]) > 0
+    assert data["version"] == "1.1.0"
 
 
 def test_route_mdp_valide():
     response = client.get("/validation/mdp/Secr3t!P@ss")
     assert response.status_code == 200
-    assert response.json() == {"mdp": "Secr3t!P@ss", "valide": True}
+    assert response.json() == {
+        "resultat": {"mdp": "Secr3t!P@ss", "valide": True},
+        "erreur": None,
+        "version": "1.1.0",
+    }
 
 
 def test_route_mdp_invalide():
     response = client.get("/validation/mdp/court")
     assert response.status_code == 400
-    assert "detail" in response.json()
+    data = response.json()
+    assert data["resultat"] is None
+    assert isinstance(data["erreur"], str) and len(data["erreur"]) > 0
+    assert data["version"] == "1.1.0"
 
 
 def test_route_code_postal_valide():
     response = client.get("/validation/code-postal/75001")
     assert response.status_code == 200
-    assert response.json() == {"cp": "75001", "valide": True}
+    assert response.json() == {
+        "resultat": {"cp": "75001", "valide": True},
+        "erreur": None,
+        "version": "1.1.0",
+    }
 
 
 def test_route_code_postal_invalide():
     response = client.get("/validation/code-postal/00000")
     assert response.status_code == 400
-    assert "detail" in response.json()
+    data = response.json()
+    assert data["resultat"] is None
+    assert isinstance(data["erreur"], str) and len(data["erreur"]) > 0
+    assert data["version"] == "1.1.0"
 
 
 def test_route_code_postal_non_numerique():
     response = client.get("/validation/code-postal/7500A")
     assert response.status_code == 400
-    assert "detail" in response.json()
+    data = response.json()
+    assert data["resultat"] is None
+    assert isinstance(data["erreur"], str) and len(data["erreur"]) > 0
+    assert data["version"] == "1.1.0"
