@@ -1,9 +1,38 @@
+
+import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.outils.texte import compter_voyelles, inverser
+from app.outils.texte import compter_voyelles, est_palindrome, inverser
 
 client = TestClient(app)
+
+
+def test_est_palindrome_normal():
+    assert est_palindrome("radar")
+    assert est_palindrome("Kayak")
+
+
+def test_est_palindrome_limite():
+    assert not est_palindrome("python")
+
+
+def test_est_palindrome_erreur():
+    with pytest.raises(ValueError):
+        est_palindrome("")
+    with pytest.raises(ValueError):
+        est_palindrome("   ")
+
+
+def test_route_palindrome_ok():
+    reponse = client.get("/palindrome/radar")
+    assert reponse.status_code == 200
+    assert reponse.json() == {"mot": "radar", "resultat": True}
+
+
+def test_route_palindrome_erreur_400():
+    reponse = client.get("/palindrome/%20")
+    assert reponse.status_code == 400
 
 
 def test_compter_voyelles_logique():
