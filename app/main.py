@@ -6,7 +6,7 @@ from app.conversion import celsius_fahrenheit, euros_devise, kg_livres, km_miles
 from app.erreurs import APIErreurBase
 from app.lot import RequeteLot, traiter_lot
 from app.outils.math import est_premier, factorielle, pgcd, ppcm
-from app.outils.texte import compter_voyelles, est_palindrome, inverser
+from app.outils.texte import compter_mots, compter_voyelles, est_palindrome, inverser
 from app.outils.validation import (
     code_postal,
     email_valide,
@@ -87,6 +87,14 @@ def route_inverser(texte: str):
         return {"texte_original": texte, "texte_inverse": inverser(texte)}
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.get("/compter_mots")
+def route_compter_mots(texte: str):
+    try:
+        return reponse_succes({"texte": texte, "nombre_mots": compter_mots(texte)})
+    except ValueError as e:
+        return reponse_erreur(str(e), 400)
 
 
 @app.get("/est_premier/{n}")
