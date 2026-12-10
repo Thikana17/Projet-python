@@ -29,12 +29,21 @@ def test_est_palindrome_erreur():
 def test_route_palindrome_ok():
     reponse = client.get("/palindrome/radar")
     assert reponse.status_code == 200
-    assert reponse.json() == {"mot": "radar", "resultat": True}
+    assert reponse.json() == {
+        "resultat": {"mot": "radar", "resultat": True},
+        "erreur": None,
+        "version": VERSION_API,
+    }
 
 
 def test_route_palindrome_erreur_400():
     reponse = client.get("/palindrome/%20")
     assert reponse.status_code == 400
+    assert reponse.json() == {
+        "resultat": None,
+        "erreur": "Le texte ne peut pas être vide",
+        "version": VERSION_API,
+    }
 
 
 def test_compter_voyelles_logique():
@@ -46,7 +55,20 @@ def test_compter_voyelles_logique():
 def test_route_voyelles():
     reponse = client.get("/voyelles?texte=python")
     assert reponse.status_code == 200
-    assert reponse.json() == {"texte": "python", "nombre_voyelles": 2}
+    assert reponse.json() == {
+        "resultat": {"texte": "python", "nombre_voyelles": 2},
+        "erreur": None,
+        "version": VERSION_API,
+    }
+
+
+def test_route_voyelles_parametre_manquant_400():
+    reponse = client.get("/voyelles")
+    assert reponse.status_code == 400
+    data = reponse.json()
+    assert data["resultat"] is None
+    assert data["erreur"].startswith("Paramètre invalide : ")
+    assert data["version"] == VERSION_API
 
 
 def test_inverser_logique():
@@ -57,7 +79,20 @@ def test_inverser_logique():
 def test_route_inverser():
     reponse = client.get("/inverser?texte=python")
     assert reponse.status_code == 200
-    assert reponse.json() == {"texte_original": "python", "texte_inverse": "nohtyp"}
+    assert reponse.json() == {
+        "resultat": {"texte_original": "python", "texte_inverse": "nohtyp"},
+        "erreur": None,
+        "version": VERSION_API,
+    }
+
+
+def test_route_inverser_parametre_manquant_400():
+    reponse = client.get("/inverser")
+    assert reponse.status_code == 400
+    data = reponse.json()
+    assert data["resultat"] is None
+    assert data["erreur"].startswith("Paramètre invalide : ")
+    assert data["version"] == VERSION_API
 
 
 # --- compter_mots ---

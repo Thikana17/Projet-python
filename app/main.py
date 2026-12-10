@@ -36,25 +36,27 @@ def route_sante():
 @app.get("/palindrome/{mot}")
 def route_palindrome(mot: str):
     try:
-        return {"mot": mot, "resultat": est_palindrome(mot)}
+        return reponse_succes({"mot": mot, "resultat": est_palindrome(mot)})
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        return reponse_erreur(str(e), 400)
 
 
 @app.get("/celsius_fahrenheit/{celsius}")
 def route_celsius_fahrenheit(celsius: float):
     try:
-        return {"celsius": celsius, "resultat": celsius_fahrenheit(celsius)}
+        return reponse_succes(
+            {"celsius": celsius, "fahrenheit": celsius_fahrenheit(celsius)}
+        )
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        return reponse_erreur(str(e), 400)
 
 
 @app.get("/km_miles/{km}")
 def route_km_miles(km: float):
     try:
-        return {"km": km, "resultat": km_miles(km)}
+        return reponse_succes({"km": km, "miles": km_miles(km)})
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        return reponse_erreur(str(e), 400)
 
 
 @app.get("/kg_livres/{kg}")
@@ -68,25 +70,25 @@ def route_kg_livres(kg: float):
 @app.get("/euros_devise/{euros}")
 def route_euros_devise(euros: float):
     try:
-        return {"euros": euros, "resultat": euros_devise(euros)}
+        return reponse_succes({"euros": euros, "devise": euros_devise(euros)})
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        return reponse_erreur(str(e), 400)
 
 
 @app.get("/voyelles")
 def route_compter_voyelles(texte: str):
     try:
-        return {"texte": texte, "nombre_voyelles": compter_voyelles(texte)}
+        return reponse_succes({"texte": texte, "nombre_voyelles": compter_voyelles(texte)})
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        return reponse_erreur(str(e), 400)
 
 
 @app.get("/inverser")
 def route_inverser(texte: str):
     try:
-        return {"texte_original": texte, "texte_inverse": inverser(texte)}
+        return reponse_succes({"texte_original": texte, "texte_inverse": inverser(texte)})
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        return reponse_erreur(str(e), 400)
 
 
 @app.get("/compter_mots")
