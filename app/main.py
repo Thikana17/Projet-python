@@ -100,17 +100,16 @@ def route_compter_mots(texte: str):
 @app.get("/est_premier/{n}")
 def route_est_premier(n: int):
     try:
-        return {"n": n, "resultat": est_premier(n)}
+        return reponse_succes({"n": n, "est_premier": est_premier(n)})
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
-
+        return reponse_erreur(str(e), 400)
 
 @app.get("/pgcd/{a}/{b}")
 def route_pgcd(a: int, b: int):
     try:
-        return {"a": a, "b": b, "resultat": pgcd(a, b)}
+        return reponse_succes({"a": a, "b": b, "pgcd": pgcd(a, b)})
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        return reponse_erreur(str(e), 400)
 
 
 @app.get("/ppcm/{a}/{b}")
@@ -124,9 +123,9 @@ def route_ppcm(a: int, b: int):
 @app.get("/factorielle/{n}")
 def route_factorielle(n: int):
     try:
-        return {"n": n, "resultat": factorielle(n)}
+        return reponse_succes({"n": n, "factorielle": factorielle(n)})
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        return reponse_erreur(str(e), 400)
 
 
 @app.get("/validation/email/{email}")
