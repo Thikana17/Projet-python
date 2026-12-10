@@ -1,4 +1,6 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.conversion import celsius_fahrenheit, euros_devise, km_miles
 from app.outils.math import est_premier, factorielle, pgcd
@@ -7,6 +9,16 @@ from app.outils.validation import code_postal, email_valide, mdp_robuste
 from app.reponse import VERSION_API, reponse_erreur, reponse_succes
 
 app = FastAPI(title="Mini API", version=VERSION_API)
+
+
+@app.exception_handler(StarletteHTTPException)
+async def gestionnaire_erreur_http(request: Request, exc: StarletteHTTPException):
+    return reponse_erreur(str(exc.detail), exc.status_code)
+
+
+@app.exception_handler(RequestValidationError)
+async def gestionnaire_erreur_validation(request: Request, exc: RequestValidationError):
+    return reponse_erreur("Paramètre invalide : " + exc.errors()[0]["msg"], 400)
 
 
 @app.get("/sante")
