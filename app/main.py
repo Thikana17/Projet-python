@@ -2,7 +2,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.conversion import celsius_fahrenheit, euros_devise, km_miles
+from app.conversion import celsius_fahrenheit, euros_devise, kg_livres, km_miles
 from app.erreurs import APIErreurBase
 from app.lot import RequeteLot, traiter_lot
 from app.outils.math import est_premier, factorielle, pgcd, ppcm
@@ -55,6 +55,14 @@ def route_km_miles(km: float):
         return {"km": km, "resultat": km_miles(km)}
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.get("/kg_livres/{kg}")
+def route_kg_livres(kg: float):
+    try:
+        return reponse_succes({"kg": kg, "livres": kg_livres(kg)})
+    except ValueError as e:
+        return reponse_erreur(str(e), 400)
 
 
 @app.get("/euros_devise/{euros}")

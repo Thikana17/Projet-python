@@ -53,3 +53,22 @@ def test_euros_devise_limite():
 def test_euros_devise_erreur():
     reponse = client.get("/euros_devise/-5")
     assert reponse.status_code == 400
+
+
+def test_kg_livres_normal():
+    reponse = client.get("/kg_livres/10")
+    assert reponse.status_code == 200
+    assert round(reponse.json()["resultat"]["livres"], 4) == 22.0462
+
+
+def test_kg_livres_limite():
+    reponse = client.get("/kg_livres/0")
+    assert reponse.status_code == 200
+    assert reponse.json()["resultat"]["livres"] == 0.0
+
+
+def test_kg_livres_erreur():
+    reponse = client.get("/kg_livres/-5")
+    assert reponse.status_code == 400
+    assert reponse.json()["resultat"] is None
+    assert reponse.json()["erreur"] is not None
