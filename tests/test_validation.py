@@ -2,7 +2,12 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.outils.validation import code_postal, email_valide, mdp_robuste
+from app.outils.validation import (
+    code_postal,
+    email_valide,
+    mdp_robuste,
+    telephone_valide,
+)
 
 client = TestClient(app)
 
@@ -170,6 +175,73 @@ def test_route_code_postal_invalide():
 
 def test_route_code_postal_non_numerique():
     response = client.get("/validation/code-postal/7500A")
+    assert response.status_code == 400
+    data = response.json()
+    assert data["resultat"] is None
+    assert isinstance(data["erreur"], str) and len(data["erreur"]) > 0
+    assert data["version"] == "1.1.0"
+
+
+# ============================================================================
+# Tests unitaires et d'intégration : telephone_valide
+# ============================================================================
+
+def test_telephone_valide_normal():
+    assert telephone_valide("0612345678") is True
+    assert telephone_valide("0142685500") is True
+
+
+def test_telephone_valide_limite_formatage():
+    assert telephone_valide("06 12 34 56 78") is True
+    assert telephone_valide("06-12-34-56-78") is True
+    assert telephone_valide("06.12.34.56.78") is True
+    assert telephone_valide("+33612345678") is True
+    assert telephone_valide("+33 6 12 34 56 78") is True
+
+
+def test_telephone_valide_invalide():
+    with pytest.raises(ValueError, match="invalide"):
+        telephone_valide("0012345678")
+
+    with pytest.raises(ValueError, match="invalide"):
+        telephone_valide("061234567")
+
+    with pytest.raises(ValueError, match="invalide"):
+        telephone_valide("+33012345678")
+
+    with pytest.raises(ValueError, match="invalide"):
+        telephone_valide("06123456AB")
+
+
+def test_telephone_valide_vide():
+    with pytest.raises(ValueError, match="vide"):
+        telephone_valide("")
+
+    with pytest.raises(ValueError, match="vide"):
+        telephone_valide("   ")
+
+
+def test_route_telephone_valide():
+    response = client.get("/validation/telephone/+33612345678")
+    assert response.status_code == 200
+    assert response.json() == {
+        "resultat": {"numero": "+33612345678", "valide": True},
+        "erreur": None,
+        "version": "1.1.0",
+    }
+
+
+def test_route_telephone_invalide():
+    response = client.get("/validation/telephone/12345")
+    assert response.status_code == 400
+    data = response.json()
+    assert data["resultat"] is None
+    assert isinstance(data["erreur"], str) and len(data["erreur"]) > 0
+    assert data["version"] == "1.1.0"
+
+
+def test_route_telephone_vide():
+    response = client.get("/validation/telephone/%20")
     assert response.status_code == 400
     data = response.json()
     assert data["resultat"] is None
