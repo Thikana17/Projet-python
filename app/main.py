@@ -4,13 +4,14 @@ from app.conversion import celsius_fahrenheit, euros_devise, km_miles
 from app.outils.math import est_premier, factorielle, pgcd
 from app.outils.texte import compter_voyelles, est_palindrome, inverser
 from app.outils.validation import code_postal, email_valide, mdp_robuste
+from app.reponse import VERSION_API, reponse_erreur, reponse_succes
 
-app = FastAPI(title="Mini API")
+app = FastAPI(title="Mini API", version=VERSION_API)
 
 
 @app.get("/sante")
 def route_sante():
-    return {"statut": "API active"}
+    return reponse_succes({"statut": "API active"})
 
 
 @app.get("/palindrome/{mot}")
@@ -88,22 +89,22 @@ def route_factorielle(n: int):
 @app.get("/validation/email/{email}")
 def route_validation_email(email: str):
     try:
-        return {"email": email, "valide": email_valide(email)}
+        return reponse_succes({"email": email, "valide": email_valide(email)})
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        return reponse_erreur(str(e), 400)
 
 
 @app.get("/validation/mdp/{mdp}")
 def route_validation_mdp(mdp: str):
     try:
-        return {"mdp": mdp, "valide": mdp_robuste(mdp)}
+        return reponse_succes({"mdp": mdp, "valide": mdp_robuste(mdp)})
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        return reponse_erreur(str(e), 400)
 
 
 @app.get("/validation/code-postal/{cp}")
 def route_validation_code_postal(cp: str):
     try:
-        return {"cp": cp, "valide": code_postal(cp)}
+        return reponse_succes({"cp": cp, "valide": code_postal(cp)})
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        return reponse_erreur(str(e), 400)
