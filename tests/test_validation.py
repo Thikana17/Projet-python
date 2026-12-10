@@ -8,6 +8,7 @@ from app.outils.validation import (
     mdp_robuste,
     telephone_valide,
 )
+from app.reponse import VERSION_API
 
 client = TestClient(app)
 
@@ -122,7 +123,7 @@ def test_route_email_valide():
     assert response.json() == {
         "resultat": {"email": "contact@exemple.fr", "valide": True},
         "erreur": None,
-        "version": "1.1.0",
+        "version": VERSION_API,
     }
 
 
@@ -132,7 +133,7 @@ def test_route_email_invalide():
     data = response.json()
     assert data["resultat"] is None
     assert isinstance(data["erreur"], str) and len(data["erreur"]) > 0
-    assert data["version"] == "1.1.0"
+    assert data["version"] == VERSION_API
 
 
 def test_route_mdp_valide():
@@ -141,7 +142,7 @@ def test_route_mdp_valide():
     assert response.json() == {
         "resultat": {"mdp": "Secr3t!P@ss", "valide": True},
         "erreur": None,
-        "version": "1.1.0",
+        "version": VERSION_API,
     }
 
 
@@ -151,7 +152,7 @@ def test_route_mdp_invalide():
     data = response.json()
     assert data["resultat"] is None
     assert isinstance(data["erreur"], str) and len(data["erreur"]) > 0
-    assert data["version"] == "1.1.0"
+    assert data["version"] == VERSION_API
 
 
 def test_route_code_postal_valide():
@@ -160,7 +161,7 @@ def test_route_code_postal_valide():
     assert response.json() == {
         "resultat": {"cp": "75001", "valide": True},
         "erreur": None,
-        "version": "1.1.0",
+        "version": VERSION_API,
     }
 
 
@@ -170,7 +171,7 @@ def test_route_code_postal_invalide():
     data = response.json()
     assert data["resultat"] is None
     assert isinstance(data["erreur"], str) and len(data["erreur"]) > 0
-    assert data["version"] == "1.1.0"
+    assert data["version"] == VERSION_API
 
 
 def test_route_code_postal_non_numerique():
@@ -179,7 +180,7 @@ def test_route_code_postal_non_numerique():
     data = response.json()
     assert data["resultat"] is None
     assert isinstance(data["erreur"], str) and len(data["erreur"]) > 0
-    assert data["version"] == "1.1.0"
+    assert data["version"] == VERSION_API
 
 
 # ============================================================================
@@ -227,7 +228,7 @@ def test_route_telephone_valide():
     assert response.json() == {
         "resultat": {"numero": "+33612345678", "valide": True},
         "erreur": None,
-        "version": "1.1.0",
+        "version": VERSION_API,
     }
 
 
@@ -237,7 +238,7 @@ def test_route_telephone_invalide():
     data = response.json()
     assert data["resultat"] is None
     assert isinstance(data["erreur"], str) and len(data["erreur"]) > 0
-    assert data["version"] == "1.1.0"
+    assert data["version"] == VERSION_API
 
 
 def test_route_telephone_vide():
@@ -246,4 +247,4 @@ def test_route_telephone_vide():
     data = response.json()
     assert data["resultat"] is None
     assert isinstance(data["erreur"], str) and len(data["erreur"]) > 0
-    assert data["version"] == "1.1.0"
+    assert data["version"] == VERSION_API
