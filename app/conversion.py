@@ -17,3 +17,9 @@ def euros_devise(euros: float) -> float:
     if euros < 0:
         raise ErreurConversion("Le montant en euros ne peut pas être négatif.")
     return euros * 1.05
+
+
+def kg_livres(kg: float) -> float:
+    if kg < 0:
+        raise ErreurConversion("Le poids en kilogrammes ne peut pas être négatif.")
+    return kg * 2.20462
