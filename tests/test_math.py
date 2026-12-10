@@ -2,7 +2,8 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.outils.math import est_premier
+from app.outils.math import est_premier, ppcm
+from app.reponse import VERSION_API
 
 client = TestClient(app)
 
@@ -72,3 +73,44 @@ def test_route_factorielle():
 
 def test_route_factorielle_negative():
     assert client.get("/factorielle/-1").status_code == 400
+
+# --- ppcm ---
+def test_ppcm_normal():
+    assert ppcm(4, 6) == 12
+
+
+def test_ppcm_limites():
+    assert ppcm(0, 5) == 0
+    assert ppcm(7, 7) == 7
+    assert ppcm(1, 9) == 9
+
+
+def test_ppcm_negatif():
+    with pytest.raises(ValueError):
+        ppcm(-4, 6)
+
+
+def test_route_ppcm_normal():
+    r = client.get("/ppcm/4/6")
+    assert r.status_code == 200
+    assert r.json() == {
+        "resultat": {"a": 4, "b": 6, "ppcm": 12},
+        "erreur": None,
+        "version": VERSION_API,
+    }
+
+
+def test_route_ppcm_limite_zero():
+    r = client.get("/ppcm/0/5")
+    assert r.status_code == 200
+    assert r.json()["resultat"]["ppcm"] == 0
+
+
+def test_route_ppcm_negatif():
+    r = client.get("/ppcm/-4/6")
+    assert r.status_code == 400
+    assert r.json() == {
+        "resultat": None,
+        "erreur": "a et b doivent être positifs",
+        "version": VERSION_API,
+    }
