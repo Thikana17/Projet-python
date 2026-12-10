@@ -36,9 +36,9 @@ def route_sante():
 @app.get("/palindrome/{mot}")
 def route_palindrome(mot: str):
     try:
-        return {"mot": mot, "resultat": est_palindrome(mot)}
+        return reponse_succes({"mot": mot, "resultat": est_palindrome(mot)})
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        return reponse_erreur(str(e), 400)
 
 
 @app.get("/celsius_fahrenheit/{celsius}")
@@ -76,17 +76,17 @@ def route_euros_devise(euros: float):
 @app.get("/voyelles")
 def route_compter_voyelles(texte: str):
     try:
-        return {"texte": texte, "nombre_voyelles": compter_voyelles(texte)}
+        return reponse_succes({"texte": texte, "nombre_voyelles": compter_voyelles(texte)})
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        return reponse_erreur(str(e), 400)
 
 
 @app.get("/inverser")
 def route_inverser(texte: str):
     try:
-        return {"texte_original": texte, "texte_inverse": inverser(texte)}
+        return reponse_succes({"texte_original": texte, "texte_inverse": inverser(texte)})
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        return reponse_erreur(str(e), 400)
 
 
 @app.get("/compter_mots")
